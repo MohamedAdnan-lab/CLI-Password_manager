@@ -8,6 +8,9 @@ with open("password.json", "r") as f:
 def add_password():
     service = input("Service: ")
     password = input ("Password: ")
+    if any(s["service"] == service for s in data):
+        print("Service already exists. Please choose a different service.")
+        return
     user_info = {
         "service": service,
         "password": password
@@ -24,13 +27,23 @@ def retrieve_password():
         service_password = password["password"]
         print(service_password)
 
+def delete_service():
+    service = input("What service would you like to delete? ")
+    original_len = len(data)
+    data[:] = [item for item in data if item["service"] != service]
+    if len(data) < original_len:
+        print(f"Service '{service}' has been deleted")
+    else:
+        print(f"Service '{service}' not found")
+
 while True:
     print("--- Password Manager ---")
     option = print("""
 1. Add password
 2. View services
 3. Retrieve password
-4. Exit
+4. Delete service
+5. Exit
 """)
     user_input = input("Choose option [1-4]: ")
 
@@ -44,6 +57,9 @@ while True:
         retrieve_password()
     
     elif user_input == "4":
+        delete_service()
+
+    elif user_input == "5":
         print("End")
         break
 
