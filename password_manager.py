@@ -45,7 +45,7 @@ while True:
 4. Delete service
 5. Exit
 """)
-    user_input = input("Choose option [1-4]: ")
+    user_input = input("Choose option [1-5]: ")
 
     if user_input == "1":
         add_password()
@@ -64,7 +64,7 @@ while True:
         break
 
     else:
-        print("Invalid option. Please choose a number between 1 and 4.")
+        print("Invalid option. Please choose a number between 1 and 5.")
 
     with open("password.json", "w") as f:
         json.dump(data, f, indent=4)
