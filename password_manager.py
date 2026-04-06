@@ -19,6 +19,9 @@ while True:
     if user_input == "2":
         print(user_info["service"])
 
+    if user_input == "3":
+        print(user_info["password"])
+
     if user_input == "4":
         print("End")
         break
