@@ -7,7 +7,6 @@ while True:
 4. Exit
 """)
     user_input = input("Choose option [1-4]: ")
-    data = []
 
     if user_input == "1":
         service = input("Service: ")
@@ -16,8 +15,9 @@ while True:
             "service": service,
             "password": password
         }
-        data.append(user_info)
 
+    if user_input == "2":
+        print(user_info["service"])
 
     if user_input == "4":
         print("End")
