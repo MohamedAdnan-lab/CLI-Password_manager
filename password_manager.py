@@ -1,3 +1,7 @@
+import json
+
+data = []
+
 while True:
     print("--- Password Manager ---")
     option = print("""
@@ -15,6 +19,7 @@ while True:
             "service": service,
             "password": password
         }
+        data.append(user_info)
 
     if user_input == "2":
         print(user_info["service"])
@@ -25,3 +30,6 @@ while True:
     if user_input == "4":
         print("End")
         break
+
+    with open("password.json", "w") as f:
+        json.dump(data, f, indent=4)
