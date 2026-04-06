@@ -2,6 +2,9 @@ import json
 
 data = []
 
+with open("password.json", "r") as f:
+    data = json.load(f)
+
 while True:
     print("--- Password Manager ---")
     option = print("""
@@ -22,10 +25,15 @@ while True:
         data.append(user_info)
 
     if user_input == "2":
-        print(user_info["service"])
+        for service in data:
+            user_service = service["service"]
+            print(user_service)
 
     if user_input == "3":
-        print(user_info["password"])
+        for password in data:
+            service_password = password["password"]
+            print(service_password)
+        
 
     if user_input == "4":
         print("End")
